@@ -1,0 +1,6 @@
+{
+  "name": "Digital Manuscript Review System (DMRS)",
+  "description": "Role-based Digital Manuscript Review System for manuscript submission, verification, Hindi Cell review, DESIDOC plagiarism checking, ARC and six-stage IREC committee reviews, Director final approval, and HRD archival.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

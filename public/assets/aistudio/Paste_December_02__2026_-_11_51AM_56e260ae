@@ -1,0 +1,1880 @@
+# DIGITAL MANUSCRIPT REVIEW SYSTEM (DMRS)
+## Complete Project Requirements, Workflow, Functionalities, Business Rules and Technical Development Specification
+
+---
+
+# 1. PROJECT OVERVIEW
+
+## 1.1 Project Name
+Digital Manuscript Review System (DMRS)
+
+## 1.2 Project Purpose
+
+The Digital Manuscript Review System is a centralized, web-based application designed to digitize and manage the complete manuscript submission, verification, review, correction, approval and record-maintenance process.
+
+The existing manual process involves several departments, committees and authorized personnel. Manuscripts and their associated documents move between different users and organizational units. Tracking the current status, previous review activities, comments, corrections, approvals and pending actions manually is difficult.
+
+DMRS shall convert this manual process into a structured digital workflow.
+
+The system shall manage the complete manuscript lifecycle:
+
+Author Submission → HRD Processing → Applicable Hindi Cell Processing → DESIDOC/KC Plagiarism Check → Applicable HRD Head Processing → ARC Review → IREC Six-Stage Review → Director Final Approval → HRD Post-Approval Processing.
+
+The exact placement of HRD Head activities must follow the organization's approved workflow. The design document identifies HRD Head activities at applicable points rather than defining every checkpoint unambiguously.
+
+## 1.3 Main Objectives
+
+1. Digitize the existing manual manuscript review process.
+2. Provide a centralized manuscript management platform.
+3. Allow Authors to submit manuscripts and supporting documents.
+4. Provide secure role-based access.
+5. Automatically manage manuscript movement between workflow stages.
+6. Maintain current manuscript status.
+7. Maintain complete review history.
+8. Record comments, observations, decisions and approvals.
+9. Support multiple correction and resubmission cycles.
+10. Maintain different manuscript versions.
+11. Track pending actions and responsible users.
+12. Manage plagiarism results and reports.
+13. Support six IREC review stages.
+14. Provide final Director approval tracking.
+15. Maintain official HRD records and post-approval information.
+16. Generate notifications and reports.
+
+---
+
+# 2. USERS, ROLES AND RESPONSIBILITIES
+
+The system shall support the following roles.
+
+## 2.1 Author
+
+The Author initiates the manuscript workflow.
+
+Responsibilities:
+- Register an account.
+- Log in securely.
+- Enter manuscript information.
+- Add Co-author information.
+- Upload the research manuscript.
+- Upload the prescribed HRD form.
+- Upload declaration.
+- Upload undertaking.
+- Upload Appendix A or applicable supporting forms.
+- Submit the initial manuscript.
+- View submitted manuscripts.
+- Track current manuscript status.
+- View previous workflow stages.
+- View pending actions.
+- Read reviewer comments and observations.
+- Receive correction requests.
+- Upload corrected manuscript versions.
+- Resubmit corrected manuscripts.
+- View review history.
+- View final approval status.
+- Receive notifications.
+
+The system must generate a unique manuscript reference number after successful initial submission.
+
+## 2.2 Co-author
+
+The Co-author is associated with the manuscript but does not independently control the workflow unless separately assigned an authorized role.
+
+Responsibilities:
+- Provide required authorship information.
+- Participate in declaration and undertaking activities.
+- Verify contribution information where required.
+- Cooperate with the primary Author during corrections.
+- Receive final approval communication where applicable.
+
+The Co-author must be linked to the appropriate manuscript.
+
+## 2.3 HRD Personnel
+
+HRD Personnel are the main administrative and workflow-coordination users.
+
+Responsibilities:
+- Receive new submissions.
+- Verify manuscript information.
+- Verify required forms and documents.
+- Identify missing information.
+- Return incomplete submissions to the Author.
+- Identify Hindi manuscripts.
+- Forward applicable Hindi manuscripts to Hindi Cell.
+- Receive the Hindi Cell review.
+- Forward manuscripts through KC to DESIDOC.
+- Receive plagiarism results and reports.
+- Verify the similarity percentage.
+- Process manuscripts based on plagiarism results.
+- Forward manuscripts to HRD Head at applicable workflow points.
+- Receive HRD Head decisions.
+- Forward eligible manuscripts to ARC.
+- Receive completed ARC manuscripts.
+- Forward manuscripts to IREC.
+- Receive completed IREC manuscripts.
+- Forward manuscripts to Director for final approval.
+- Process final approval information.
+- Communicate approval to Author and Co-author.
+- Maintain official HRD records.
+- View complete manuscript history.
+- Monitor pending actions.
+
+HRD must act as the central workflow-coordination point.
+
+## 2.4 HRD Head
+
+HRD Head is a separate authority from general HRD Personnel.
+
+Responsibilities:
+- View assigned manuscripts.
+- View manuscript details and supporting documents.
+- Review manuscript information.
+- Record comments and observations.
+- Record decisions and recommendations.
+- Forward manuscripts to the next applicable stage.
+- Return manuscripts when further action is required.
+- View previous review information.
+
+The system must not give HRD Head the same permissions as ordinary HRD Personnel automatically.
+
+## 2.5 Hindi Cell
+
+Hindi Cell is a conditional workflow stage.
+
+It is involved when the manuscript requires Hindi-language checking.
+
+Responsibilities:
+- View assigned Hindi manuscripts.
+- Open manuscript and supporting documents.
+- Perform spelling checks.
+- Identify language-related corrections.
+- Record observations and comments.
+- Submit the reviewed manuscript to HRD.
+- Maintain Hindi Cell review history.
+
+Important business rule:
+- Hindi Cell must not be involved in every manuscript.
+- When a manuscript is submitted in Hindi, the English version of the same paper is also required according to the design document.
+
+## 2.6 DESIDOC / KC
+
+Responsibilities:
+- Receive manuscripts assigned for plagiarism checking.
+- View the manuscript.
+- Perform the plagiarism-checking process.
+- Record similarity percentage.
+- Upload plagiarism report or certificate.
+- Return the result to HRD.
+- Perform applicable rechecks.
+- Maintain plagiarism-check history.
+
+Important business rule:
+- Prescribed similarity must be less than 15%.
+- If similarity is 15% or above, the manuscript does not satisfy the prescribed requirement.
+- HRD must process the manuscript through the applicable correction/rechecking workflow.
+- Every plagiarism check must remain in the plagiarism history.
+
+The application records the result; it should not claim to perform external plagiarism detection unless a real plagiarism service is separately integrated.
+
+## 2.7 Article Review Committee (ARC)
+
+ARC is one committee with three distinct internal roles.
+
+### A. ARC Member Secretary
+
+Responsibilities:
+- Receive manuscripts from HRD.
+- View manuscript and supporting documents.
+- Assign the manuscript to an appropriate Subject Specialist.
+- Receive Subject Specialist reviews.
+- Examine the recommendation.
+- Return the manuscript to Author when corrections are required.
+- Receive corrected manuscripts.
+- Continue ARC processing after resubmission.
+- Put eligible manuscripts before the ARC Chairman.
+- Maintain ARC history.
+
+### B. ARC Subject Specialist
+
+Responsibilities:
+- View assigned manuscripts.
+- Open manuscript and supporting documents.
+- Review the manuscript.
+- Add comments and observations.
+- Recommend changes where necessary.
+- Recommend no changes where applicable.
+- Submit the review to ARC Member Secretary.
+- Maintain review history.
+
+### C. ARC Chairman
+
+Responsibilities:
+- View manuscripts placed before the Chairman.
+- View Subject Specialist recommendations.
+- View relevant ARC comments.
+- Review the manuscript.
+- Record the decision.
+- Approve the manuscript where applicable.
+- Complete the ARC stage.
+- Allow the manuscript to proceed to IREC after successful ARC completion.
+
+Important rule:
+ARC Member Secretary, Subject Specialist and Chairman are three roles within one committee, not three independent committees.
+
+## 2.8 IREC Committee
+
+IREC is a major review stage consisting of six defined review stages.
+
+Responsibilities:
+- Receive manuscripts after ARC completion.
+- View manuscript and supporting documents.
+- Perform Stage 1 review.
+- Perform Stage 2 review.
+- Perform Stage 3 review.
+- Perform Stage 4 review.
+- Perform Stage 5 review.
+- Perform Stage 6 review.
+- Record comments and observations.
+- Request corrections when necessary.
+- Return manuscripts to Author for corrections.
+- Receive corrected manuscripts.
+- Resume the review from the appropriate stage.
+- Complete all required review stages.
+- Submit the completed IREC outcome to HRD.
+
+Important rules:
+- All six stages must be individually trackable.
+- Each stage must have its own review record.
+- A correction at any stage must not automatically erase previous stage records.
+- After resubmission, the workflow must resume from the appropriate stage.
+- The system must retain all previous IREC comments and decisions.
+
+## 2.9 Director
+
+The Director performs final approval.
+
+Responsibilities:
+- View manuscripts awaiting final approval.
+- View manuscript details.
+- View supporting documents.
+- View relevant previous review information.
+- Perform final review.
+- Record final decision.
+- Provide final approval.
+- Complete the final approval stage.
+
+The manuscript must not reach Director approval until the required preceding workflow stages are completed.
+
+## 2.10 HRD Post-Approval Processing
+
+After the Director's final decision, HRD Personnel shall:
+
+- Verify the final approval information.
+- Maintain the official approval record.
+- Communicate approval to Author and Co-author.
+- Update the required HRD records/database.
+- Perform applicable final documentation and archival activities.
+- Mark the manuscript workflow as completed.
+
+---
+
+# 3. COMPLETE MANUSCRIPT WORKFLOW
+
+## 3.1 Main Workflow
+
+The application must implement the following overall process.
+
+STEP 1 – AUTHOR SUBMISSION
+
+Author:
+1. Logs in.
+2. Enters manuscript details.
+3. Adds Co-author details.
+4. Uploads manuscript.
+5. Uploads HRD form.
+6. Uploads declaration.
+7. Uploads undertaking.
+8. Uploads Appendix A where applicable.
+9. Checks submission information.
+10. Submits manuscript.
+
+System:
+- Validates required fields.
+- Validates mandatory documents.
+- Generates unique manuscript ID.
+- Creates the initial submission record.
+- Records submission date and time.
+- Sets status to SUBMITTED_TO_HRD.
+- Creates an HRD pending task.
+- Notifies HRD Personnel.
+
+STEP 2 – HRD INITIAL VERIFICATION
+
+HRD:
+1. Opens new submissions.
+2. Views manuscript details.
+3. Opens uploaded documents.
+4. Verifies mandatory information.
+5. Checks document completeness.
+6. Identifies manuscript language.
+7. Records verification outcome.
+
+Possible outcomes:
+
+A. Incomplete submission:
+- HRD records missing information.
+- HRD returns manuscript to Author.
+- Status becomes CORRECTION_REQUIRED.
+- Author receives notification.
+- Author uploads missing information/documents.
+- Author resubmits.
+- HRD receives the corrected submission.
+
+B. Complete submission:
+- HRD marks verification complete.
+- The workflow proceeds to the applicable next stage.
+
+STEP 3 – HRD HEAD PROCESSING
+
+Where the approved organizational workflow requires HRD Head action:
+
+1. HRD forwards manuscript to HRD Head.
+2. HRD Head opens assigned manuscript.
+3. HRD Head reviews details and documents.
+4. HRD Head records comments/recommendation.
+5. HRD Head chooses an applicable decision.
+
+Possible outcomes:
+- Forward to next stage.
+- Return for correction or further action.
+- Record a recommendation/decision.
+
+The exact HRD Head checkpoint must be configured according to the approved organizational workflow.
+
+STEP 4 – HINDI CELL PROCESSING (CONDITIONAL)
+
+If manuscript language is Hindi:
+
+1. HRD assigns manuscript to Hindi Cell.
+2. Hindi Cell receives notification.
+3. Hindi Cell opens manuscript.
+4. Hindi Cell performs spelling and language checks.
+5. Hindi Cell records corrections/comments.
+6. Hindi Cell submits its review to HRD.
+7. HRD receives the reviewed manuscript.
+8. HRD records completion of the Hindi Cell stage.
+
+If the manuscript is not Hindi:
+- Hindi Cell stage is skipped.
+- Workflow proceeds to the next applicable stage.
+
+STEP 5 – PLAGIARISM CHECK THROUGH KC / DESIDOC
+
+HRD:
+1. Selects eligible manuscript.
+2. Forwards manuscript through KC to DESIDOC.
+3. System creates a plagiarism-check task.
+4. DESIDOC receives the manuscript.
+
+DESIDOC:
+1. Opens manuscript.
+2. Performs plagiarism checking.
+3. Records similarity percentage.
+4. Uploads plagiarism report/certificate.
+5. Submits result to HRD.
+
+System validation:
+
+If similarity < 15%:
+- Mark plagiarism requirement as satisfied.
+- Preserve the report.
+- Return workflow to HRD.
+- Allow the manuscript to proceed.
+
+If similarity >= 15%:
+- Mark plagiarism requirement as not satisfied.
+- Return manuscript for applicable corrective action.
+- Notify the responsible user/Author.
+- Allow rechecking through the permitted process.
+- Preserve every previous plagiarism result.
+
+A recheck must create a new plagiarism record rather than overwriting the previous record.
+
+The maximum permitted number of rechecks must be configurable according to the official plagiarism guidelines. Do not invent a number.
+
+STEP 6 – ARC REVIEW
+
+After the applicable preceding checks and HRD processing are completed:
+
+HRD:
+1. Forwards manuscript to ARC.
+2. System creates an ARC task.
+3. ARC Member Secretary receives the manuscript.
+
+ARC MEMBER SECRETARY:
+1. Opens manuscript.
+2. Views supporting documents.
+3. Selects the appropriate Subject Specialist.
+4. Assigns manuscript to Subject Specialist.
+5. System notifies Subject Specialist.
+
+ARC SUBJECT SPECIALIST:
+1. Opens assigned manuscript.
+2. Reviews manuscript.
+3. Adds comments and observations.
+4. Records recommendation.
+
+Possible recommendations:
+- Changes required.
+- No changes required.
+
+If changes are required:
+1. Specialist submits review to Member Secretary.
+2. Member Secretary examines recommendation.
+3. Member Secretary returns manuscript to Author.
+4. System records correction request.
+5. Author receives comments.
+6. Author uploads corrected manuscript.
+7. Author resubmits.
+8. Member Secretary receives corrected manuscript.
+9. ARC review continues as required.
+
+If no changes are required:
+1. Specialist submits review.
+2. Member Secretary receives review outcome.
+3. Member Secretary places manuscript before ARC Chairman.
+
+ARC CHAIRMAN:
+1. Opens manuscript.
+2. Views Subject Specialist review.
+3. Reviews comments and observations.
+4. Records decision.
+
+Possible outcomes:
+- Approve manuscript.
+- Return for corrections/further action.
+
+If approved:
+- Mark ARC stage completed.
+- Notify HRD.
+- Allow HRD to forward manuscript to IREC.
+
+STEP 7 – IREC SIX-STAGE REVIEW
+
+After ARC approval:
+
+1. HRD forwards manuscript to IREC.
+2. IREC receives manuscript and required documents.
+3. System creates an IREC review record.
+4. IREC Stage 1 begins.
+
+The system must provide six individually identifiable stages:
+
+IREC Stage 1 → IREC Stage 2 → IREC Stage 3 → IREC Stage 4 → IREC Stage 5 → IREC Stage 6.
+
+For each stage, the application must support:
+- Assigned reviewer.
+- Assigned date.
+- Manuscript viewing.
+- Supporting document viewing.
+- Review comments.
+- Observations.
+- Recommendation/decision.
+- Review submission date.
+- Stage status.
+- Correction request where applicable.
+
+Possible outcomes at any stage:
+
+A. No correction required:
+- Record review outcome.
+- Complete the current stage.
+- Make the manuscript available to the next stage.
+
+B. Correction required:
+- Reviewer records comments.
+- Reviewer requests correction.
+- Manuscript is returned to Author.
+- Status becomes CORRECTION_REQUIRED.
+- Author receives notification.
+- Author uploads corrected version.
+- Author resubmits.
+- System preserves the previous version.
+- IREC receives the corrected manuscript.
+- Review resumes from the appropriate stage.
+
+After all six required stages are completed:
+- IREC records completion.
+- System marks IREC as completed.
+- HRD receives the completed manuscript.
+- HRD is allowed to forward it for Director approval.
+
+STEP 8 – DIRECTOR FINAL APPROVAL
+
+HRD forwards the manuscript to Director after successful completion of IREC.
+
+Director:
+1. Receives pending approval notification.
+2. Opens manuscript.
+3. Views relevant supporting documents.
+4. Views ARC history.
+5. Views IREC history.
+6. Reviews the manuscript.
+7. Records final decision.
+8. Submits approval decision.
+
+When final approval is granted:
+- System records approval.
+- Records Director user ID.
+- Records approval date and time.
+- Marks the Director stage completed.
+- Notifies HRD.
+
+STEP 9 – HRD POST-APPROVAL PROCESSING
+
+HRD:
+1. Receives Director's final decision.
+2. Verifies approval record.
+3. Maintains official approval information.
+4. Communicates approval to Author and Co-author.
+5. Updates HRD records.
+6. Performs applicable archival activities.
+7. Marks the manuscript COMPLETED.
+
+STEP 10 – FINAL AUTHOR VIEW
+
+Author can:
+- View final approval status.
+- View final approval communication.
+- View manuscript history permitted to the Author.
+- View submitted manuscript versions.
+- View final notifications.
+
+---
+
+# 4. CORRECTION AND RESUBMISSION WORKFLOW
+
+This is one of the most important parts of DMRS.
+
+A manuscript may be returned to the Author more than once and from different review stages.
+
+The system must support correction requests from:
+- HRD Personnel.
+- HRD Head.
+- Hindi Cell, through HRD coordination.
+- Plagiarism processing.
+- ARC Member Secretary following the Subject Specialist recommendation.
+- ARC Chairman, where applicable.
+- IREC reviewers at any of the six stages.
+
+Whenever correction is requested, the system must:
+
+1. Identify the manuscript.
+2. Identify the stage that requested correction.
+3. Identify the reviewer/user who requested it.
+4. Store the correction comments.
+5. Store the correction request date.
+6. Notify the Author.
+7. Mark the manuscript as CORRECTION_REQUIRED.
+8. Allow Author to upload a corrected version.
+9. Create a new version record.
+10. Link the new version to the original manuscript and previous version.
+11. Record resubmission date and time.
+12. Notify the responsible workflow stage.
+13. Resume the workflow from the appropriate stage.
+14. Preserve all previous reviews, comments and decisions.
+
+Example:
+
+Initial submission – Version 1
+
+ARC Subject Specialist review:
+- Changes required.
+- Comments recorded.
+
+Author:
+- Uploads Version 2.
+- Resubmits manuscript.
+
+ARC Member Secretary:
+- Receives corrected manuscript.
+- Continues ARC process.
+
+IREC Stage 3:
+- Requests another correction.
+
+Author:
+- Uploads Version 3.
+- Resubmits.
+
+IREC:
+- Resumes from Stage 3 or the appropriate stage determined by the authorized workflow.
+
+The system must never overwrite Version 1 or Version 2.
+
+---
+
+# 5. MANUSCRIPT STATUS MANAGEMENT
+
+Every manuscript must have one current workflow status.
+
+Suggested status values:
+
+- DRAFT
+- SUBMITTED_TO_HRD
+- HRD_VERIFICATION_PENDING
+- HRD_VERIFICATION_IN_PROGRESS
+- HRD_HEAD_REVIEW_PENDING
+- HINDI_CELL_PENDING
+- HINDI_CELL_IN_PROGRESS
+- PLAGIARISM_CHECK_PENDING
+- PLAGIARISM_CHECK_IN_PROGRESS
+- PLAGIARISM_RESULT_RECEIVED
+- PLAGIARISM_CORRECTION_REQUIRED
+- ARC_PENDING
+- ARC_MEMBER_SECRETARY_PENDING
+- ARC_SUBJECT_SPECIALIST_PENDING
+- ARC_CHAIRMAN_PENDING
+- IREC_PENDING
+- IREC_STAGE_1_PENDING
+- IREC_STAGE_2_PENDING
+- IREC_STAGE_3_PENDING
+- IREC_STAGE_4_PENDING
+- IREC_STAGE_5_PENDING
+- IREC_STAGE_6_PENDING
+- DIRECTOR_APPROVAL_PENDING
+- CORRECTION_REQUIRED
+- RESUBMITTED
+- APPROVED
+- COMPLETED
+- REJECTED, only if the approved organizational process defines rejection as a valid final outcome.
+
+These are proposed internal status codes. The application should display clear, human-readable labels.
+
+The system must separately track:
+- Current stage.
+- Current status.
+- Pending user or department.
+- Pending action.
+- Previous stage.
+- Date entered into the current stage.
+- Date completed.
+- Correction cycle number.
+- Current manuscript version.
+
+A status must change only through a valid workflow action.
+
+---
+
+# 6. ROLE-WISE DASHBOARDS AND MENUS
+
+## 6.1 Author Dashboard
+
+Dashboard cards:
+- Total Submitted Manuscripts.
+- Under Review.
+- Correction Required.
+- Approved/Completed.
+
+Menus:
+1. Dashboard
+2. Profile
+3. New Manuscript
+4. My Manuscripts
+5. Upload Documents
+6. Track Status
+7. Review History
+8. Comments / Observations
+9. Correction Required
+10. Resubmit Manuscript
+11. Notifications
+
+Manuscript table:
+- Manuscript ID.
+- Title.
+- Submission Date.
+- Current Stage.
+- Current Status.
+- Pending With.
+- Action.
+
+## 6.2 HRD Personnel Dashboard
+
+Dashboard cards:
+- New Submissions.
+- Verification Pending.
+- Incomplete Submissions.
+- Hindi Cell Pending.
+- Plagiarism Pending.
+- Plagiarism Correction Required.
+- HRD Head Pending.
+- ARC Processing.
+- IREC Processing.
+- Director Approval Pending.
+- Completed Manuscripts.
+
+Menus:
+1. Dashboard
+2. New Submissions
+3. Manuscript Verification
+4. Hindi Cell
+5. DESIDOC / KC
+6. HRD Head
+7. ARC
+8. IREC
+9. Director Approval
+10. Correction / Resubmission
+11. Approval Communication
+12. HRD Records
+13. Manuscript History
+14. Notifications
+
+## 6.3 HRD Head Dashboard
+
+Menus:
+1. Dashboard
+2. Pending Review
+3. Manuscript Details
+4. Review / Comments
+5. Decision / Recommendation
+6. Forward / Return
+7. Review History
+8. Notifications
+
+## 6.4 Hindi Cell Dashboard
+
+Menus:
+1. Dashboard
+2. Assigned Manuscripts
+3. Manuscript Review
+4. Corrections / Comments
+5. Submit Review
+6. Review History
+7. Notifications
+
+## 6.5 DESIDOC / KC Dashboard
+
+Menus:
+1. Dashboard
+2. Assigned Manuscripts
+3. Plagiarism Check
+4. Plagiarism Result
+5. Upload Report
+6. Recheck
+7. Plagiarism History
+8. Notifications
+
+## 6.6 ARC Member Secretary Dashboard
+
+Menus:
+1. Dashboard
+2. ARC Manuscripts
+3. Put to Subject Specialist
+4. Review Outcome
+5. Correction / Return
+6. Put to Chairman
+7. ARC History
+8. Notifications
+
+## 6.7 ARC Subject Specialist Dashboard
+
+Menus:
+1. Dashboard
+2. Assigned Manuscripts
+3. Manuscript Review
+4. Comments / Observations
+5. Recommendation
+6. Submit Review
+7. Review History
+
+## 6.8 ARC Chairman Dashboard
+
+Menus:
+1. Dashboard
+2. Pending ARC Approval
+3. Manuscript Review
+4. ARC Review Details
+5. Decision / Approval
+6. ARC History
+7. Notifications
+
+## 6.9 IREC Dashboard
+
+Menus:
+1. Dashboard
+2. Assigned Manuscripts
+3. Stage 1 Review
+4. Stage 2 Review
+5. Stage 3 Review
+6. Stage 4 Review
+7. Stage 5 Review
+8. Stage 6 Review
+9. Comments / Observations
+10. Correction Required
+11. Resubmitted Manuscripts
+12. Review History
+13. Complete IREC Review
+14. Notifications
+
+## 6.10 Director Dashboard
+
+Menus:
+1. Dashboard
+2. Pending Approval
+3. Manuscript Details
+4. Review History
+5. Final Review
+6. Final Decision / Approval
+7. Notifications
+
+## 6.11 Common Menus
+
+According to role permissions:
+- Dashboard
+- Notifications
+- Search
+- Profile
+- Change Password
+- Logout
+
+---
+
+# 7. DOCUMENT MANAGEMENT
+
+Every manuscript may contain multiple files.
+
+The system must manage:
+
+1. Original research manuscript.
+2. HRD form.
+3. Declaration.
+4. Undertaking.
+5. Appendix A / applicable forms.
+6. Co-author-related documents.
+7. Hindi manuscript.
+8. English version of Hindi manuscript, where required.
+9. Hindi Cell observations or correction documents.
+10. Plagiarism report/certificate.
+11. Corrected manuscript versions.
+12. ARC review-related documents.
+13. IREC review-related documents.
+14. Final approval documents.
+15. Other supporting documents.
+
+Each document record must contain:
+- Document ID.
+- Manuscript ID.
+- Submission ID.
+- Document type.
+- Original filename.
+- Stored filename/path.
+- File extension.
+- File size.
+- Uploaded by.
+- Upload date and time.
+- Version number, where applicable.
+- Document status.
+
+Rules:
+- Files must remain linked to the correct manuscript.
+- Unauthorized users must not access confidential files.
+- Previous versions must not be deleted when corrected files are uploaded.
+- Files should be stored outside the deployed web application directory.
+- The database should store document metadata and file storage references.
+- File downloads must be authorized by the backend.
+
+---
+
+# 8. REVIEW HISTORY AND AUDIT TRAIL
+
+The system must maintain a complete chronological history.
+
+Every important action must be recorded.
+
+Examples:
+- Manuscript created.
+- Initial submission.
+- HRD received manuscript.
+- HRD verified documents.
+- Manuscript forwarded to HRD Head.
+- HRD Head submitted recommendation.
+- Manuscript assigned to Hindi Cell.
+- Hindi Cell completed review.
+- Manuscript forwarded to DESIDOC.
+- Plagiarism percentage recorded.
+- Plagiarism report uploaded.
+- Recheck completed.
+- ARC Member Secretary assigned Subject Specialist.
+- Subject Specialist submitted review.
+- Manuscript returned to Author.
+- Author uploaded corrected version.
+- Author resubmitted manuscript.
+- ARC Chairman approved manuscript.
+- IREC Stage 1 completed.
+- IREC Stage 2 completed.
+- IREC correction requested.
+- IREC review resumed.
+- IREC completed.
+- Director approved manuscript.
+- HRD communicated approval.
+- Manuscript marked completed.
+
+Each history entry should include:
+- History ID.
+- Manuscript ID.
+- User ID.
+- User role.
+- Action.
+- Previous status.
+- New status.
+- Workflow stage.
+- Comments or remarks.
+- Timestamp.
+
+The audit history must not be editable or deletable through ordinary user functions.
+
+---
+
+# 9. PENDING-ACTION MANAGEMENT
+
+DMRS must clearly identify who currently needs to act.
+
+Examples:
+
+| Manuscript status | Pending with | Required action |
+|---|---|---|
+| Submitted to HRD | HRD Personnel | Verify submission |
+| HRD Head review pending | HRD Head | Review and decide |
+| Hindi Cell pending | Hindi Cell | Check manuscript |
+| Plagiarism pending | DESIDOC/KC | Perform check |
+| ARC Specialist pending | Subject Specialist | Review manuscript |
+| ARC Chairman pending | ARC Chairman | Record decision |
+| IREC Stage 3 pending | Assigned IREC reviewer | Perform Stage 3 review |
+| Correction required | Author | Correct and resubmit |
+| Director approval pending | Director | Final approval |
+| Approved | HRD Personnel | Complete post-approval processing |
+
+Every pending task should have:
+- Task ID.
+- Manuscript ID.
+- Assigned user or role.
+- Workflow stage.
+- Required action.
+- Assignment date.
+- Due date, if officially configured.
+- Completion date.
+- Task status.
+
+Do not invent deadline rules. Make due dates configurable if the organization requires them.
+
+---
+
+# 10. NOTIFICATION MANAGEMENT
+
+Generate notifications when:
+
+1. Author submits a manuscript.
+2. HRD receives a new submission.
+3. HRD returns a manuscript.
+4. A manuscript is forwarded to another department.
+5. Hindi Cell receives a manuscript.
+6. Hindi Cell completes its review.
+7. DESIDOC receives a plagiarism task.
+8. Plagiarism result is submitted.
+9. Plagiarism correction is required.
+10. ARC Member Secretary receives a manuscript.
+11. Subject Specialist receives an assignment.
+12. Subject Specialist submits a review.
+13. ARC Chairman receives a manuscript.
+14. ARC approval is recorded.
+15. IREC receives a manuscript.
+16. An IREC stage is assigned.
+17. An IREC stage is completed.
+18. IREC requests correction.
+19. Author resubmits a corrected manuscript.
+20. Director receives a manuscript for approval.
+21. Director records final approval.
+22. HRD completes post-approval processing.
+
+Each notification should contain:
+- Notification ID.
+- Recipient.
+- Manuscript ID.
+- Notification title.
+- Message.
+- Created date/time.
+- Read/unread status.
+- Related workflow action.
+
+Notifications should be visible in the relevant user's dashboard.
+
+---
+
+# 11. SEARCH, REPORTING AND TRACKING
+
+Authorized users should be able to search by:
+- Manuscript ID.
+- Manuscript title.
+- Author name.
+- Co-author name.
+- Department.
+- Language.
+- Submission date.
+- Current workflow stage.
+- Current status.
+- Assigned user.
+
+Reports should include:
+- Total submitted manuscripts.
+- Manuscripts by current status.
+- Manuscripts pending at each stage.
+- Manuscripts awaiting correction.
+- Manuscripts awaiting plagiarism results.
+- Manuscripts under ARC review.
+- Manuscripts under IREC review.
+- Manuscripts awaiting Director approval.
+- Approved manuscripts.
+- Completed manuscripts.
+- Manuscript review history.
+- Plagiarism history.
+- Correction and resubmission history.
+
+Reports must respect user permissions.
+
+---
+
+# 12. DATABASE DESIGN
+
+The design document includes a conceptual ER diagram with the following major entities:
+
+- USER
+- MANUSCRIPT_AUTHOR
+- MANUSCRIPT
+- SUBMISSION
+- FORM
+- DOCUMENT
+- PLAGIARISM_REPORT
+- REVIEW
+- COMMENT
+- IREC_REVIEW
+- FINAL_APPROVAL
+- DIRECTOR
+- AUDIT_LOG
+
+For a complete implementation, extend and normalize the database to support workflow tasks, assignments, versioning and notifications.
+
+Recommended entities:
+
+## 12.1 User
+- user_id
+- name
+- email
+- password_hash
+- department
+- designation
+- active
+- created_at
+- updated_at
+
+## 12.2 Role
+- role_id
+- role_name
+- description
+
+## 12.3 UserRole
+- user_id
+- role_id
+
+This allows a user to have more than one authorized role if organizational policy permits.
+
+## 12.4 Manuscript
+- manuscript_id
+- manuscript_reference_number
+- title
+- abstract
+- keywords
+- language
+- manuscript_type
+- department
+- confidential_level
+- primary_author_id
+- current_status
+- current_stage
+- current_version_id
+- created_at
+- updated_at
+
+## 12.5 ManuscriptAuthor
+- id
+- manuscript_id
+- user_id, where applicable
+- author_name
+- author_type
+- email
+- department
+- designation
+- author_order
+
+## 12.6 Submission
+- submission_id
+- manuscript_id
+- submission_date
+- version_number
+- submitted_by
+- submission_status
+- remarks
+
+## 12.7 ManuscriptVersion
+- version_id
+- manuscript_id
+- submission_id
+- version_number
+- document_id
+- uploaded_by
+- uploaded_at
+- correction_cycle
+- version_notes
+
+## 12.8 Document
+- document_id
+- manuscript_id
+- submission_id
+- document_type
+- filename
+- storage_path
+- file_size
+- uploaded_by
+- uploaded_at
+- version_number
+
+## 12.9 WorkflowStage
+- stage_id
+- stage_code
+- stage_name
+- sequence_number
+- conditional_stage
+
+## 12.10 WorkflowTask
+- task_id
+- manuscript_id
+- stage_id
+- assigned_user_id
+- assigned_role
+- task_status
+- action_required
+- assigned_at
+- completed_at
+
+## 12.11 WorkflowHistory
+- history_id
+- manuscript_id
+- stage_id
+- performed_by
+- action
+- previous_status
+- new_status
+- remarks
+- created_at
+
+## 12.12 Review
+- review_id
+- manuscript_id
+- submission_id
+- reviewer_id
+- review_type
+- stage_number
+- recommendation
+- review_date
+- status
+- remarks
+
+## 12.13 Comment
+- comment_id
+- review_id
+- manuscript_id
+- user_id
+- page_number
+- section_reference
+- comment_text
+- created_at
+
+## 12.14 PlagiarismReport
+- report_id
+- manuscript_id
+- submission_id
+- checked_by
+- similarity_percentage
+- certificate_path
+- checked_on
+- recheck_number
+- result_status
+
+## 12.15 ARCReview
+- arc_review_id
+- manuscript_id
+- subject_specialist_id
+- member_secretary_id
+- chairman_id
+- recommendation
+- decision
+- status
+- created_at
+- updated_at
+
+## 12.16 IRECReview
+- irec_review_id
+- manuscript_id
+- stage_number
+- reviewer_id
+- review_date
+- recommendation
+- comments
+- status
+- completed_at
+
+## 12.17 CorrectionRequest
+- correction_id
+- manuscript_id
+- review_id
+- requested_by
+- workflow_stage
+- correction_comments
+- requested_at
+- correction_status
+- resolved_at
+
+## 12.18 FinalApproval
+- approval_id
+- manuscript_id
+- director_id
+- decision
+- remarks
+- approval_date
+- status
+
+## 12.19 Notification
+- notification_id
+- recipient_user_id
+- manuscript_id
+- title
+- message
+- read_status
+- created_at
+
+## 12.20 AuditLog
+- log_id
+- user_id
+- manuscript_id
+- action
+- module
+- record_id
+- timestamp
+- remarks
+
+Use proper foreign keys, indexes and constraints.
+
+The above is a recommended implementation-level expansion of the conceptual ER diagram. Do not assume every recommended table is already present in the original PDF.
+
+---
+
+# 13. TECHNICAL ARCHITECTURE
+
+## 13.1 Required Technology Stack
+
+Backend:
+- Java 21
+- Spring Boot 3.x
+- Spring MVC
+- Spring Security
+- Spring Data JPA
+- Hibernate
+- Maven
+
+Frontend:
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+- Thymeleaf for server-rendered pages, if selected
+
+Database:
+- MySQL
+
+Application Server:
+- Apache Tomcat 10.1
+
+Deployment:
+- WAR file.
+- External Apache Tomcat deployment.
+
+## 13.2 Architecture
+
+Use a layered architecture.
+
+Controller Layer:
+Receives HTTP requests and returns responses or views.
+
+Service Layer:
+Contains business logic, workflow rules, validation and transaction management.
+
+Repository Layer:
+Communicates with the database using Spring Data JPA.
+
+Entity Layer:
+Contains database-mapped Java classes.
+
+DTO Layer:
+Transfers validated data between frontend and backend.
+
+Security Layer:
+Handles authentication, roles and access control.
+
+Workflow Layer:
+Controls manuscript movement and valid state transitions.
+
+Document Management Layer:
+Handles file uploads, storage, downloads and version management.
+
+Notification Layer:
+Creates and delivers system notifications.
+
+Audit Layer:
+Records important user actions.
+
+## 13.3 External Tomcat Deployment
+
+The project must be configured for Apache Tomcat 10.1.
+
+Requirements:
+- Use Spring Boot 3.x compatible with Java 21.
+- Use Jakarta Servlet APIs.
+- Configure Maven packaging as WAR.
+- Configure Tomcat dependency as provided/providedRuntime.
+- Configure the main application class for external servlet-container deployment.
+- Ensure the application can run as a WAR deployed into Tomcat's webapps directory.
+
+Do not build an application that only works using the embedded Tomcat server.
+
+## 13.4 Suggested Project Structure
+
+DMRS/
+│
+├── pom.xml
+├── README.md
+│
+├── src/main/java/com/dmrs/
+│   ├── DmrsApplication.java
+│   │
+│   ├── config/
+│   ├── security/
+│   ├── controller/
+│   ├── service/
+│   ├── repository/
+│   ├── entity/
+│   ├── dto/
+│   ├── enums/
+│   ├── exception/
+│   ├── workflow/
+│   ├── notification/
+│   ├── document/
+│   └── audit/
+│
+├── src/main/resources/
+│   ├── application.properties
+│   ├── static/
+│   │   ├── css/
+│   │   ├── js/
+│   │   ├── images/
+│   │   └── vendor/
+│   │
+│   └── templates/
+│       ├── login/
+│       ├── author/
+│       ├── hrd/
+│       ├── hrd-head/
+│       ├── hindi-cell/
+│       ├── desidoc/
+│       ├── arc/
+│       │   ├── member-secretary/
+│       │   ├── subject-specialist/
+│       │   └── chairman/
+│       ├── irec/
+│       ├── director/
+│       ├── fragments/
+│       └── errors/
+│
+├── uploads/
+│   └── Do not store production uploads inside the deployed WAR.
+│
+└── database/
+    ├── schema.sql
+    └── sample-data.sql
+
+The actual production upload directory should be configured outside the application deployment directory.
+
+---
+
+# 14. SECURITY REQUIREMENTS
+
+The application must implement:
+
+1. Secure authentication.
+2. Password hashing.
+3. Role-based authorization.
+4. Server-side permission checks.
+5. Secure session management.
+6. Protected document downloads.
+7. Input validation.
+8. File type validation.
+9. File size validation.
+10. Protection against unauthorized workflow actions.
+11. Audit logging.
+12. Access restrictions for confidential manuscripts.
+
+Important:
+Hiding a button in HTML is not sufficient security. The backend must independently verify whether the logged-in user is permitted to perform the action.
+
+An Author must not access another Author's private manuscript.
+
+An ARC Subject Specialist must not automatically receive ARC Chairman permissions.
+
+An IREC reviewer must not be able to complete another stage without the required permission.
+
+A user must not directly modify a manuscript status by sending an unauthorized request.
+
+---
+
+# 15. CORE BUSINESS RULES
+
+1. Every manuscript must have a unique reference number.
+2. Every manuscript must have a primary Author.
+3. Co-author information must be associated with the correct manuscript.
+4. Mandatory documents must be provided before initial submission is accepted.
+5. Hindi Cell processing is conditional.
+6. Hindi manuscripts require an English version according to the guidelines.
+7. Prescribed plagiarism similarity must be less than 15%.
+8. Plagiarism reports must be associated with the correct manuscript and submission version.
+9. Rechecks must preserve earlier plagiarism results.
+10. ARC must operate as one committee with three distinct roles.
+11. Subject Specialist review must be completed before the manuscript is placed before the Chairman.
+12. ARC approval must be completed before the manuscript proceeds to IREC.
+13. IREC consists of six defined stages.
+14. Each IREC stage must maintain its own review information.
+15. Correction requests must be associated with the review stage that generated them.
+16. Corrected manuscripts must be stored as new versions.
+17. Resubmission must preserve earlier versions and review history.
+18. IREC review must resume from the appropriate stage after correction.
+19. Director approval must occur only after required review stages are completed.
+20. HRD must maintain the official final approval record.
+21. Final approval must be communicated to Author and Co-author.
+22. Completed manuscripts must remain available for authorized historical reference.
+23. Every important workflow action must be recorded in the audit history.
+24. A manuscript must not bypass mandatory stages through unauthorized actions.
+
+---
+
+# 16. USER INTERFACE REQUIREMENTS
+
+Build a professional, clean and consistent institutional application.
+
+The interface must include:
+
+- Login page.
+- Role-specific dashboards.
+- Sidebar navigation.
+- Header with logged-in user details.
+- Notifications.
+- Profile section.
+- Search and filtering.
+- Manuscript tables.
+- Manuscript detail pages.
+- Document upload forms.
+- Document preview/download options.
+- Review forms.
+- Comment and observation forms.
+- Correction request forms.
+- Resubmission screens.
+- Workflow history timeline.
+- Status indicators.
+- Pending action indicators.
+- Approval screens.
+
+Every role must have a dashboard appropriate to its responsibility.
+
+Do not create one generic dashboard for all users.
+
+The system should use a consistent design language, while allowing different menu items and actions for different roles.
+
+---
+
+# 17. IMPORTANT WORKFLOW SCREEN
+
+Every manuscript should have a central Manuscript Details page.
+
+This page should display:
+
+A. Manuscript Information
+- Manuscript ID.
+- Title.
+- Primary Author.
+- Co-authors.
+- Department.
+- Language.
+- Submission date.
+- Current version.
+
+B. Current Workflow
+- Current stage.
+- Current status.
+- Pending with.
+- Pending action.
+- Last updated date.
+
+C. Workflow Progress
+- Author Submission.
+- HRD Verification.
+- Hindi Cell, if applicable.
+- Plagiarism Check.
+- HRD Head, where applicable.
+- ARC Member Secretary.
+- ARC Subject Specialist.
+- ARC Chairman.
+- IREC Stage 1.
+- IREC Stage 2.
+- IREC Stage 3.
+- IREC Stage 4.
+- IREC Stage 5.
+- IREC Stage 6.
+- Director Approval.
+- HRD Post-Approval.
+
+D. Documents
+- Original manuscript.
+- Supporting forms.
+- Plagiarism reports.
+- Corrected versions.
+- Review-related documents.
+- Final approval documents.
+
+E. Review History
+- Previous comments.
+- Previous decisions.
+- Correction requests.
+- Resubmissions.
+- Approval records.
+
+F. Pending Actions
+- Responsible person.
+- Required action.
+- Assignment date.
+- Current task status.
+
+This page should give authorized users a complete picture of the manuscript without requiring them to search multiple modules.
+
+---
+
+# 18. TESTING AND ACCEPTANCE CRITERIA
+
+The project must be tested using complete end-to-end scenarios.
+
+## Test 1: Normal Manuscript
+
+Author submits complete manuscript.
+
+Expected:
+- HRD receives it.
+- Required stages are completed.
+- ARC review is completed.
+- All six IREC stages are completed.
+- Director approves.
+- HRD completes post-approval processing.
+- Author sees COMPLETED status.
+
+## Test 2: Incomplete Submission
+
+Author submits without a mandatory document.
+
+Expected:
+- Submission validation identifies the missing document.
+- Submission is not accepted as complete.
+- The Author receives the appropriate message.
+
+## Test 3: Hindi Manuscript
+
+Author submits a Hindi manuscript.
+
+Expected:
+- Hindi Cell stage is activated.
+- Hindi Cell receives the manuscript.
+- Hindi Cell records observations.
+- HRD receives the result.
+- Workflow continues.
+
+## Test 4: Non-Hindi Manuscript
+
+Author submits a manuscript in another supported language.
+
+Expected:
+- Hindi Cell stage is skipped.
+- The manuscript proceeds to the next applicable stage.
+
+## Test 5: Plagiarism Below 15%
+
+DESIDOC records 12% similarity.
+
+Expected:
+- Result is recorded.
+- Report is uploaded.
+- Requirement is satisfied.
+- Manuscript proceeds through HRD processing.
+
+## Test 6: Plagiarism At or Above 15%
+
+DESIDOC records 18% similarity.
+
+Expected:
+- Requirement is not satisfied.
+- Applicable correction/rechecking process is initiated.
+- Previous report remains in history.
+
+## Test 7: ARC Correction
+
+Subject Specialist requests changes.
+
+Expected:
+- Member Secretary receives the recommendation.
+- Manuscript is returned to Author.
+- Author submits corrected version.
+- Previous version and comments remain available.
+- ARC resumes the appropriate processing.
+
+## Test 8: IREC Correction
+
+IREC Stage 3 requests changes.
+
+Expected:
+- Manuscript returns to Author.
+- Author submits a corrected version.
+- Earlier IREC stages remain completed in history.
+- Review resumes from the appropriate stage.
+- No previous comments or decisions are deleted.
+
+## Test 9: Multiple Corrections
+
+A manuscript is returned for correction at more than one stage.
+
+Expected:
+- Every correction request is separately recorded.
+- Every corrected version is preserved.
+- The full correction history remains available.
+
+## Test 10: Unauthorized Access
+
+An Author attempts to access another Author's manuscript.
+
+Expected:
+- Access is denied by backend authorization.
+
+## Test 11: Unauthorized Workflow Movement
+
+A user attempts to forward a manuscript without completing mandatory stages.
+
+Expected:
+- The workflow service rejects the action.
+- The current manuscript status remains unchanged.
+- The failed action is handled securely.
+
+## Test 12: Director Approval
+
+Director approves an eligible manuscript.
+
+Expected:
+- Approval record is created.
+- Date and time are stored.
+- HRD receives notification.
+- HRD completes official record maintenance.
+- Author and Co-author receive approval communication.
+
+---
+
+# 19. DEVELOPMENT PHASES
+
+Build the project in the following order.
+
+PHASE 1 – Requirement Analysis
+- Understand the complete design document.
+- Extract roles, workflow, menus and business rules.
+- Review UML and ER diagrams.
+- Identify ambiguities.
+- Prepare final workflow specification.
+
+PHASE 2 – Project Setup
+- Create Java 21 Maven project.
+- Configure Spring Boot 3.x.
+- Configure WAR packaging.
+- Configure Tomcat 10.1 compatibility.
+- Configure MySQL.
+
+PHASE 3 – Database Design
+- Create entities.
+- Create relationships.
+- Configure repositories.
+- Create database schema.
+- Add sample data.
+
+PHASE 4 – Authentication and Authorization
+- Login.
+- Logout.
+- Password hashing.
+- Role management.
+- Protected routes.
+- Role-based dashboards.
+
+PHASE 5 – Author Module
+- Registration.
+- Profile.
+- Manuscript creation.
+- Document upload.
+- Initial submission.
+- My Manuscripts.
+- Status tracking.
+
+PHASE 6 – HRD Module
+- New submissions.
+- Verification.
+- Missing document handling.
+- Conditional Hindi Cell routing.
+- Plagiarism workflow.
+- HRD Head routing.
+- ARC and IREC routing.
+
+PHASE 7 – Hindi Cell and DESIDOC
+- Hindi review.
+- Comments.
+- Plagiarism result.
+- Report upload.
+- Recheck.
+- History.
+
+PHASE 8 – ARC
+- Member Secretary.
+- Subject Specialist.
+- Chairman.
+- Assignment.
+- Review.
+- Correction.
+- Approval.
+
+PHASE 9 – IREC
+- Six review stages.
+- Stage assignment.
+- Comments.
+- Correction and resubmission.
+- Resume from appropriate stage.
+- Completion.
+
+PHASE 10 – Director and Post-Approval
+- Director dashboard.
+- Final review.
+- Final decision.
+- Approval record.
+- HRD communication.
+- HRD records.
+
+PHASE 11 – Common Features
+- Notifications.
+- Workflow history.
+- Audit log.
+- Search.
+- Reports.
+- Document security.
+
+PHASE 12 – Testing and Deployment
+- End-to-end testing.
+- Security testing.
+- Database testing.
+- WAR packaging.
+- Deployment to external Tomcat 10.1.
+- Production configuration.
+
+---
+
+# 20. INSTRUCTIONS TO THE AI CODING MODEL
+
+You are acting as a senior Java enterprise application architect and developer.
+
+Build a complete Digital Manuscript Review System (DMRS) based on the requirements in this specification and the original DMRS design document.
+
+Strict instructions:
+
+1. Do not create only a frontend prototype.
+2. Do not use static or hardcoded dashboard data as the final implementation.
+3. Implement real database-backed functionality.
+4. Implement secure authentication and role-based authorization.
+5. Implement separate dashboards for all roles.
+6. Implement the actual manuscript workflow.
+7. Implement workflow state transitions in the backend.
+8. Implement correction and resubmission with version management.
+9. Implement six independent IREC review stages.
+10. Implement ARC Member Secretary, Subject Specialist and Chairman as separate roles within one ARC committee.
+11. Implement plagiarism result recording and report uploads.
+12. Implement complete review history and audit logging.
+13. Implement pending-action tracking.
+14. Implement notifications.
+15. Implement secure document uploads and downloads.
+16. Preserve previous manuscript versions.
+17. Ensure that users cannot perform actions outside their permissions.
+18. Use proper database relationships and transaction management.
+19. Build maintainable, modular Java code.
+20. Follow the specified external Tomcat 10.1 deployment requirement.
+21. Do not invent organizational rules where the design document is unclear.
+22. Keep uncertain workflow checkpoints configurable and clearly document them.
+23. Do not skip functional requirements simply to make the application appear complete.
+24. Provide all source files, configuration files, SQL scripts and deployment instructions.
+25. Explain the purpose of every major module and how it integrates with the other modules.
+
+DEVELOPMENT APPROACH:
+
+Do not generate the entire application in one response.
+
+First analyse the complete requirements and prepare:
+- Architecture.
+- Workflow specification.
+- Role-permission matrix.
+- Database ER model.
+- Entity relationship plan.
+- Workflow transition table.
+- Project folder structure.
+- Development roadmap.
+
+Then implement one phase at a time.
+
+For every phase:
+1. Explain what will be built.
+2. List the files to be created or modified.
+3. Generate complete code for those files.
+4. Explain the important code.
+5. Provide commands to run and test it.
+6. Verify the result before moving to the next phase.
+
+Do not overwrite existing files without inspecting them first.
+
+The final application must be a functional, database-backed Java web application deployable as a WAR file on Apache Tomcat 10.1.
+
+The final objective is a complete, secure, role-based Digital Manuscript Review System that manages the full manuscript lifecycle from Author submission to final Director approval and HRD post-approval record maintenance.
+
+
+
+Run the project from PowerShell:
+cd "C:\Users\hemas\Downloads\digital-manuscript-review-system-(dmrs)"
+npm install --legacy-peer-deps
+npm install --save-dev @rolldown/binding-win32-x64-msvc@1.3.4 --legacy-peer-deps
+npm run dev
+
+Open:
+http://localhost:3000
+
+Useful commands:
+npm run build
+npm run lint
+npm run preview

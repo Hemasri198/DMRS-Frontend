@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Download } from 'lucide-react';
 import { ROLE_DEFINITIONS } from '../../config/roles';
 import { useDmrs } from '../../context/DmrsContext';
 import { ManuscriptTable } from '../shared/ManuscriptTable';
@@ -19,6 +19,7 @@ export const RoleDashboard: React.FC = () => {
     setActiveMenu,
     openManuscript,
     notifications,
+    downloadUsersExcel,
   } = useDmrs();
 
   if (!currentUser) return null;
@@ -323,6 +324,21 @@ export const RoleDashboard: React.FC = () => {
               {notifications.filter((n) => !n.read).length}
             </div>
           </div>
+          {(currentUser.role === 'HRD_PERSONNEL' || currentUser.role === 'DIRECTOR') && (
+            <>
+              <div className="h-8 w-px bg-slate-200" />
+              <button
+                type="button"
+                onClick={() => {
+                  void downloadUsersExcel();
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg transition-colors whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download dmrs_users.xlsx</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 

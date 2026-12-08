@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Bell, CheckCheck, KeyRound, RotateCcw, Search, ShieldCheck, User } from 'lucide-react';
+import { Bell, CheckCheck, Download, KeyRound, RotateCcw, Search, ShieldCheck, User } from 'lucide-react';
 import { getStatusLabel, ROLE_DEFINITIONS } from '../../config/roles';
 import { useDmrs } from '../../context/DmrsContext';
 import { ManuscriptTable } from '../shared/ManuscriptTable';
@@ -245,7 +245,7 @@ export const NotificationsView: React.FC = () => {
 };
 
 export const ProfileView: React.FC = () => {
-  const { currentUser, updateProfile, resetDemoData } = useDmrs();
+  const { currentUser, updateProfile, resetDemoData, downloadUsersExcel } = useDmrs();
   const [name, setName] = useState(currentUser?.name || '');
   const [department, setDepartment] = useState(currentUser?.department || '');
   const [designation, setDesignation] = useState(currentUser?.designation || '');
@@ -254,9 +254,9 @@ export const ProfileView: React.FC = () => {
   if (!currentUser) return null;
   const roleDef = ROLE_DEFINITIONS[currentUser.role];
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = updateProfile({ name, department, designation });
+    const res = await updateProfile({ name, department, designation });
     setMsg(res.message);
   };
 
@@ -316,17 +316,32 @@ export const ProfileView: React.FC = () => {
             >
               Save Profile Changes
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                resetDemoData();
-                setMsg('Demo registry data reset to initial baseline.');
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-700 hover:bg-slate-50"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Demo Data</span>
-            </button>
+            {(currentUser.role === 'HRD_PERSONNEL' || currentUser.role === 'DIRECTOR') && (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const res = await downloadUsersExcel();
+                    setMsg(res.message);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-700 hover:bg-slate-50"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download dmrs_users.xlsx</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await resetDemoData();
+                    setMsg('Demo registry data reset to initial baseline.');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs text-slate-700 hover:bg-slate-50"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset Demo Data</span>
+                </button>
+              </div>
+            )}
           </div>
         </form>
       </section>
@@ -363,13 +378,13 @@ export const ChangePasswordView: React.FC = () => {
   const [confirmPwd, setConfirmPwd] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPwd !== confirmPwd) {
       setMsg({ ok: false, text: 'New password and confirmation do not match.' });
       return;
     }
-    const res = changePassword(currentPwd, newPwd);
+    const res = await changePassword(currentPwd, newPwd);
     setMsg({ ok: res.ok, text: res.message });
     if (res.ok) {
       setCurrentPwd('');

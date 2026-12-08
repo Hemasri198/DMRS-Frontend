@@ -133,7 +133,6 @@ export const ManuscriptDetails: React.FC<{ manuscript: Manuscript }> = ({ manusc
   const {
     currentUser,
     closeManuscript,
-    users,
     hrdVerifySubmission,
     hrdForwardToDesidoc,
     hrdForwardToHrdHead,
@@ -163,9 +162,7 @@ export const ManuscriptDetails: React.FC<{ manuscript: Manuscript }> = ({ manusc
   const [certFilename, setCertFilename] = useState(
     `DESIDOC_Report_${manuscript.referenceNumber}_v${manuscript.currentVersion}.pdf`
   );
-  const [specialistName, setSpecialistName] = useState(
-    users.find((u) => u.role === 'ARC_SUBJECT_SPECIALIST')?.name || 'Dr. Arvind Mehta'
-  );
+  const [specialistName, setSpecialistName] = useState('Dr. Arvind Mehta');
   const [archivalRef, setArchivalRef] = useState(
     `HRD-ARC-2026-${Math.floor(200 + Math.random() * 700)}`
   );
@@ -178,8 +175,8 @@ export const ManuscriptDetails: React.FC<{ manuscript: Manuscript }> = ({ manusc
   const checkpoints = deriveCheckpoints(manuscript);
   const toneClasses = getToneClasses(getStatusTone(manuscript.currentStatus));
 
-  const runAction = (fn: () => { ok: boolean; message: string }) => {
-    const res = fn();
+  const runAction = async (fn: () => Promise<{ ok: boolean; message: string }>) => {
+    const res = await fn();
     setActionMessage({ ok: res.ok, text: res.message });
     if (res.ok) {
       setRemarks('');
@@ -194,7 +191,8 @@ export const ManuscriptDetails: React.FC<{ manuscript: Manuscript }> = ({ manusc
     // AUTHOR RESUBMISSION
     if (
       role === 'AUTHOR' &&
-      manuscript.primaryAuthorId === currentUser.id &&
+      (manuscript.primaryAuthorId === currentUser.id ||
+        manuscript.primaryAuthorEmail.toLowerCase() === currentUser.email.toLowerCase()) &&
       (status === 'CORRECTION_REQUIRED' || status === 'PLAGIARISM_CORRECTION_REQUIRED')
     ) {
       return (

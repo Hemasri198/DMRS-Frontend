@@ -79,7 +79,6 @@ export interface UserAccount {
   username: string;
   name: string;
   email: string;
-  password: string;
   role: RoleId;
   department: string;
   designation: string;

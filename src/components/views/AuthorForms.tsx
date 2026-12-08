@@ -49,7 +49,7 @@ export const NewManuscriptForm: React.FC = () => {
     ]);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const documents: {
       documentType: DocumentType;
@@ -107,7 +107,7 @@ export const NewManuscriptForm: React.FC = () => {
       });
     }
 
-    const res = submitNewManuscript({
+    const res = await submitNewManuscript({
       title,
       abstract,
       keywords: keywordsText
@@ -472,10 +472,10 @@ export const ResubmitManuscriptView: React.FC = () => {
     );
   }
 
-  const handleResubmit = (e: React.FormEvent) => {
+  const handleResubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeMs) return;
-    const res = resubmitCorrectedManuscript(activeMs.id, filename, notes);
+    const res = await resubmitCorrectedManuscript(activeMs.id, filename, notes);
     setFeedback({ ok: res.ok, text: res.message });
     if (res.ok) setNotes('');
   };
@@ -610,9 +610,9 @@ export const UploadDocumentsView: React.FC = () => {
     );
   }
 
-  const handleUpload = (e: React.FormEvent) => {
+  const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = uploadAdditionalDocument(msId, docType, label, filename);
+    const res = await uploadAdditionalDocument(msId, docType, label, filename);
     setMsg({ ok: res.ok, text: res.message });
     if (res.ok) {
       setLabel('');

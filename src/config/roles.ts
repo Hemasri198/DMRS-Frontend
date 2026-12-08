@@ -1,4 +1,4 @@
-import { ManuscriptStatus, RoleDefinition, RoleId } from '../types/dmrs';
+import type { ManuscriptStatus, RoleDefinition, RoleId } from '../types/dmrs.ts';
 
 export const ROLE_DEFINITIONS: Record<RoleId, RoleDefinition> = {
   AUTHOR: {

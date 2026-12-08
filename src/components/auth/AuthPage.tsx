@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle2,
   Eye,
   EyeOff,
   FileCheck2,
   Lock,
-  ShieldCheck,
   UserPlus,
 } from 'lucide-react';
 import { ALL_ROLE_IDS, ROLE_DEFINITIONS } from '../../config/roles';
@@ -14,13 +12,14 @@ import { useDmrs } from '../../context/DmrsContext';
 import { RoleId } from '../../types/dmrs';
 
 export const AuthPage: React.FC = () => {
-  const { login, signup, users } = useDmrs();
+  const { login, signup } = useDmrs();
   const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [submitting, setSubmitting] = useState(false);
 
   // Login form state (username, email, password, selected role)
-  const [loginUsername, setLoginUsername] = useState('dr_ananya');
-  const [loginEmail, setLoginEmail] = useState('ananya.sharma@dmrs.gov.in');
-  const [loginPassword, setLoginPassword] = useState('Password@123');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginRole, setLoginRole] = useState<RoleId>('AUTHOR');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
 
@@ -39,57 +38,56 @@ export const AuthPage: React.FC = () => {
     null
   );
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
-    const res = login({
-      username: loginUsername,
-      email: loginEmail,
-      password: loginPassword,
-      role: loginRole,
-    });
-    if (!res.ok) {
-      setFeedback({ type: 'error', text: res.message });
+    setSubmitting(true);
+    try {
+      const res = await login({
+        username: loginUsername,
+        email: loginEmail,
+        password: loginPassword,
+        role: loginRole,
+      });
+      if (!res.ok) {
+        setFeedback({ type: 'error', text: res.message });
+      }
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const handleSignupSubmit = (e: React.FormEvent) => {
+  const handleSignupSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
     if (signupPassword !== signupConfirmPassword) {
       setFeedback({ type: 'error', text: 'Passwords do not match.' });
       return;
     }
-    const res = signup({
-      username: signupUsername,
-      name: signupName,
-      email: signupEmail,
-      password: signupPassword,
-      role: signupRole,
-      department: signupDepartment,
-      designation: signupDesignation,
-    });
-    if (!res.ok) {
-      setFeedback({ type: 'error', text: res.message });
+    setSubmitting(true);
+    try {
+      const res = await signup({
+        username: signupUsername,
+        name: signupName,
+        email: signupEmail,
+        password: signupPassword,
+        role: signupRole,
+        department: signupDepartment,
+        designation: signupDesignation,
+      });
+      if (!res.ok) {
+        setFeedback({ type: 'error', text: res.message });
+      }
+    } finally {
+      setSubmitting(false);
     }
-  };
-
-  const fillDemoAccount = (role: RoleId) => {
-    const found = users.find((u) => u.role === role);
-    if (!found) return;
-    setMode('login');
-    setLoginUsername(found.username);
-    setLoginEmail(found.email);
-    setLoginPassword(found.password);
-    setLoginRole(found.role);
-    setFeedback(null);
   };
 
   const activeRoleMeta = ROLE_DEFINITIONS[mode === 'login' ? loginRole : signupRole];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-      {/* Institutional Top Header */}
+      {/* Minimal Header */}
       <header className="border-b border-slate-200 bg-white">
         <div className="max-w-[1440px] mx-auto px-6 py-4 flex items-center justify-between gap-8">
           <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
@@ -100,118 +98,12 @@ export const AuthPage: React.FC = () => {
               Digital Manuscript Review System
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-6 text-sm text-slate-600 whitespace-nowrap shrink-0">
-            <span>Role-Based Access Control</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
-            <span>Ten Institutional Roles</span>
-            <span aria-hidden="true" className="text-slate-300">·</span>
-            <span>End-to-End Lifecycle Registry</span>
-          </div>
         </div>
       </header>
 
-      {/* Main Split Workspace */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-6 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Institutional Scope & Quick-Fill Demo Directory */}
-        <section className="lg:col-span-7 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 lg:p-8">
-            <p className="text-xs font-medium text-blue-700 tracking-wide mb-2">
-              Institutional Manuscript Governance
-            </p>
-            <h1 className="font-display text-2xl lg:text-3xl font-semibold text-slate-900 tracking-tight leading-tight max-w-2xl">
-              Centralized submission, review, and multi-committee approval portal
-            </h1>
-            <p className="mt-3 text-sm lg:text-base text-slate-600 leading-relaxed max-w-2xl">
-              Authenticate with your assigned credentials and authorized role to access your
-              dedicated workspace, pending manuscript actions, version history, and audit trail.
-            </p>
-
-            {/* Clean Workflow Sequence */}
-            <div className="mt-6 pt-6 border-t border-slate-100">
-              <h2 className="text-xs font-semibold text-slate-700 mb-3">
-                Standard Manuscript Review Pipeline
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-700">
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div className="font-mono text-slate-500 tabular-nums">01</div>
-                  <div className="font-medium text-slate-900 mt-0.5">Author Submission</div>
-                </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div className="font-mono text-slate-500 tabular-nums">02</div>
-                  <div className="font-medium text-slate-900 mt-0.5">HRD & Hindi Cell</div>
-                </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div className="font-mono text-slate-500 tabular-nums">03</div>
-                  <div className="font-medium text-slate-900 mt-0.5">DESIDOC / KC (&lt; 15%)</div>
-                </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div className="font-mono text-slate-500 tabular-nums">04</div>
-                  <div className="font-medium text-slate-900 mt-0.5">ARC (3 Committee Roles)</div>
-                </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div className="font-mono text-slate-500 tabular-nums">05</div>
-                  <div className="font-medium text-slate-900 mt-0.5">IREC Six-Stage Review</div>
-                </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <div className="font-mono text-slate-500 tabular-nums">06</div>
-                  <div className="font-medium text-slate-900 mt-0.5">Director & HRD Archival</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Role Directory for Rapid Verification */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 lg:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div>
-                <h2 className="font-display text-base font-semibold text-slate-900">
-                  Authorized Role Accounts
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Select any role below to populate its demo username, email, password, and role in the login form.
-                </p>
-              </div>
-              <span className="font-mono text-xs text-slate-500 tabular-nums">
-                10 Roles Active
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {ALL_ROLE_IDS.map((roleId) => {
-                const def = ROLE_DEFINITIONS[roleId];
-                const sampleUser = users.find((u) => u.role === roleId);
-                const isSelected = mode === 'login' && loginRole === roleId;
-                return (
-                  <button
-                    key={roleId}
-                    type="button"
-                    onClick={() => fillDemoAccount(roleId)}
-                    className={`text-left p-3 rounded-lg border transition-colors ${
-                      isSelected
-                        ? 'border-blue-600 bg-blue-50/50'
-                        : 'border-slate-200 bg-white hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-900 truncate">
-                        {def.label}
-                      </span>
-                      <span className="font-mono text-[11px] text-slate-500 shrink-0">
-                        {sampleUser?.username}
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-500 mt-1 truncate">
-                      {sampleUser?.email} · {def.menus.length} role menus
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Right Column: Login & Sign Up Card */}
-        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 lg:p-8">
+      {/* Centered Sign In / Sign Up Forms Only */}
+      <main className="flex-1 flex items-center justify-center px-6 py-10">
+        <section className="w-full max-w-lg bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
           {/* Segmented Auth Mode Switch */}
           <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg mb-6">
             <button
@@ -260,11 +152,11 @@ export const AuthPage: React.FC = () => {
           {mode === 'login' ? (
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
-                <h2 className="font-display text-xl font-semibold text-slate-900">
-                  Role-Verified Sign In
-                </h2>
+                <h1 className="font-display text-xl font-semibold text-slate-900">
+                  Sign In
+                </h1>
                 <p className="text-xs text-slate-500 mt-1">
-                  Enter your username, institutional email, password, and assigned role.
+                  Enter your username, email, password, and selected role.
                 </p>
               </div>
 
@@ -281,7 +173,7 @@ export const AuthPage: React.FC = () => {
                   required
                   value={loginUsername}
                   onChange={(e) => setLoginUsername(e.target.value)}
-                  placeholder="e.g. dr_ananya"
+                  placeholder="Enter username"
                   className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
                 />
               </div>
@@ -327,7 +219,11 @@ export const AuthPage: React.FC = () => {
                     aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800"
                   >
-                    {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showLoginPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -353,32 +249,28 @@ export const AuthPage: React.FC = () => {
                 </select>
               </div>
 
-              {/* Active Role Scope Preview */}
-              <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-                <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-                  <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" />
-                  <span>RBAC Scope: {activeRoleMeta.label}</span>
-                </div>
-                <p className="leading-relaxed">{activeRoleMeta.description}</p>
-              </div>
-
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                disabled={submitting}
+                className="w-full py-2.5 px-4 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
               >
                 <Lock className="w-4 h-4" />
-                <span>Sign In to {activeRoleMeta.shortLabel} Dashboard</span>
+                <span>
+                  {submitting
+                    ? 'Verifying...'
+                    : `Sign In to ${activeRoleMeta.shortLabel} Dashboard`}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
           ) : (
             <form onSubmit={handleSignupSubmit} className="space-y-3.5">
               <div>
-                <h2 className="font-display text-xl font-semibold text-slate-900">
-                  Create DMRS Account
-                </h2>
+                <h1 className="font-display text-xl font-semibold text-slate-900">
+                  Sign Up
+                </h1>
                 <p className="text-xs text-slate-500 mt-1">
-                  Register a new user and bind their workspace to an authorized DMRS role.
+                  Create an account and assign your authorized role.
                 </p>
               </div>
 
@@ -396,7 +288,7 @@ export const AuthPage: React.FC = () => {
                     required
                     value={signupName}
                     onChange={(e) => setSignupName(e.target.value)}
-                    placeholder="Dr. Aarav Verma"
+                    placeholder="Enter full name"
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
@@ -413,7 +305,7 @@ export const AuthPage: React.FC = () => {
                     required
                     value={signupUsername}
                     onChange={(e) => setSignupUsername(e.target.value)}
-                    placeholder="aarav_verma"
+                    placeholder="Choose username"
                     className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
@@ -432,7 +324,7 @@ export const AuthPage: React.FC = () => {
                   required
                   value={signupEmail}
                   onChange={(e) => setSignupEmail(e.target.value)}
-                  placeholder="aarav.verma@dmrs.gov.in"
+                  placeholder="name@dmrs.gov.in"
                   className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
@@ -546,20 +438,17 @@ export const AuthPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
-                <span>
-                  Registers under <strong>{activeRoleMeta.label}</strong> with role-isolated menus
-                  and workflow permissions.
-                </span>
-              </div>
-
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                disabled={submitting}
+                className="w-full py-2.5 px-4 bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
               >
                 <UserPlus className="w-4 h-4" />
-                <span>Register & Open {activeRoleMeta.shortLabel} Dashboard</span>
+                <span>
+                  {submitting
+                    ? 'Registering...'
+                    : `Register & Open ${activeRoleMeta.shortLabel} Dashboard`}
+                </span>
               </button>
             </form>
           )}
